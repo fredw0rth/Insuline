@@ -6,6 +6,12 @@ function Banner({ tone = "info", title, children, icon }) {
 function NotSet({ children = "Not set" }) {
   return /* @__PURE__ */ React.createElement("span", { className: "notset" }, children);
 }
+function Help({ summary = "What is this?", children }) {
+  return /* @__PURE__ */ React.createElement("details", { className: "help" }, /* @__PURE__ */ React.createElement("summary", { className: "help__summary" }, summary), /* @__PURE__ */ React.createElement("div", { className: "help__body" }, children));
+}
+function CollapsedSection({ title, note, children }) {
+  return /* @__PURE__ */ React.createElement("details", { className: "foldaway" }, /* @__PURE__ */ React.createElement("summary", { className: "foldaway__summary" }, /* @__PURE__ */ React.createElement("span", { className: "foldaway__title" }, title), note ? /* @__PURE__ */ React.createElement("span", { className: "foldaway__note" }, note) : null), /* @__PURE__ */ React.createElement("div", { className: "foldaway__body" }, children));
+}
 function NumberField({ label, hint, unit, value, onChange, error, placeholder, id, step }) {
   const fieldId = id || `f-${label.replace(/\W+/g, "-").toLowerCase()}`;
   const isEmpty = value === null || value === void 0 || value === "";
@@ -53,6 +59,8 @@ function Modal({ title, children, onDismiss }) {
 }
 export {
   Banner,
+  CollapsedSection,
+  Help,
   KeyValue,
   Modal,
   NotSet,

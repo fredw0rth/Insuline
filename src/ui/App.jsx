@@ -4,10 +4,8 @@
 // linking to, and no back-button semantics to preserve in a home-screen app — a
 // router library would be a dependency bought with nothing.
 
-import { settingsReadiness } from '../schema.js';
 import { getSettings } from '../db.js';
 import { requestPersistentStorage } from '../storage.js';
-import { Banner } from './components.js';
 import { DataScreen } from './DataScreen.js';
 import { Settings } from './Settings.js';
 
@@ -45,7 +43,7 @@ export function App() {
       </header>
 
       <main className="app__main">
-        {screen === 'today' ? <Today settings={settings} onGoTo={setScreen} /> : null}
+        {screen === 'today' ? <Today onGoTo={setScreen} /> : null}
         {screen === 'settings' ? <Settings onSaved={setSettings} /> : null}
         {screen === 'data' ? <DataScreen timeZone={timeZone} /> : null}
       </main>
@@ -76,12 +74,14 @@ export function App() {
  * There is nothing to log yet — the food library and meal logging are Phase 2 — so
  * this says so plainly rather than showing an empty dashboard that implies the app
  * is broken.
+ *
+ * Deliberately no setup prompt. An earlier version counted the unset clinical values
+ * and warned about them here, which was wrong twice over: those values belong to the
+ * dose helper, which does not exist yet, and a diary that opens by listing eight
+ * things you have failed to do is a diary you stop opening. Blank is the correct
+ * state, so nothing announces it.
  */
-function Today({ settings, onGoTo }) {
-  if (!settings) return <p className="muted">Loading…</p>;
-
-  const readiness = settingsReadiness(settings);
-
+function Today({ onGoTo }) {
   return (
     <div>
       <section className="section">
@@ -91,22 +91,6 @@ function Today({ settings, onGoTo }) {
           comes next.
         </p>
       </section>
-
-      {readiness.complete ? (
-        <Banner tone="ok" title="Settings are complete">
-          <p style={{ margin: 0 }}>Nothing else to set up for now.</p>
-        </Banner>
-      ) : (
-        <Banner tone="warn" title="Settings not finished">
-          <p style={{ margin: '0 0 10px' }}>
-            {readiness.missing.length} value{readiness.missing.length === 1 ? '' : 's'} still to
-            enter. The app will not guess them.
-          </p>
-          <button type="button" className="btn" onClick={() => onGoTo('settings')}>
-            Go to settings
-          </button>
-        </Banner>
-      )}
 
       <section className="section">
         <h2 className="section__title">Back up early</h2>

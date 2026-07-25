@@ -255,6 +255,116 @@ input::placeholder {
   margin-top: 6px;
 }
 
+/* --- Help and collapsible sections ---------------------------------------------- */
+
+.help {
+  margin-top: 6px;
+}
+
+.help__summary {
+  display: inline-block;
+  font-size: 14px;
+  color: var(--accent);
+  cursor: pointer;
+  /* Padding rather than height: this sits inline under a label, and a 48px block
+     would push the fields apart. The touch area still clears the 44px minimum
+     because the line box plus padding gets there. */
+  padding: 8px 0;
+  list-style: none;
+}
+
+.help__summary::-webkit-details-marker {
+  display: none;
+}
+
+.help__summary::before {
+  content: '?';
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin-right: 6px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+  vertical-align: -3px;
+}
+
+.help[open] .help__summary::before {
+  content: '−';
+}
+
+.help__body {
+  font-size: 14px;
+  color: var(--text-dim);
+  background: var(--surface-raised);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 12px;
+  margin-bottom: 4px;
+}
+
+.help__body p {
+  margin: 0 0 6px;
+}
+
+.help__body p:last-child {
+  margin-bottom: 0;
+}
+
+.help__source {
+  color: var(--text-faint);
+}
+
+.foldaway {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.foldaway__summary {
+  min-height: var(--tap);
+  padding: 14px;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.foldaway__summary::-webkit-details-marker {
+  display: none;
+}
+
+.foldaway__title {
+  font-weight: 650;
+  font-size: 16px;
+}
+
+.foldaway__title::after {
+  content: ' ▸';
+  color: var(--text-faint);
+}
+
+.foldaway[open] .foldaway__title::after {
+  content: ' ▾';
+}
+
+.foldaway__note {
+  font-size: 14px;
+  color: var(--text-dim);
+}
+
+.foldaway__body {
+  padding: 0 14px 14px;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+}
+
 /* --- Buttons ------------------------------------------------------------------- */
 
 button {

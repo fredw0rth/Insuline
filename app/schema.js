@@ -151,21 +151,78 @@ export function emptySettings() {
 }
 
 /**
- * The clinical fields, with the label shown when one is missing.
+ * The clinical fields.
  *
  * Ordered as they appear in the settings screen. This list is the single source of
  * truth for "is the app configured", and Phase 4's dose helper will read it to
  * refuse to calculate rather than proceeding on a partial configuration.
+ *
+ * `plain` explains the term in one sentence, for someone who has never met it.
+ * `whereFrom` says where the number comes from.
+ *
+ * Neither string ever contains a number, and that restriction is not stylistic. A
+ * worked example — "for instance, 1 unit per 10g" — is a seeded clinical value with
+ * extra steps: it anchors, it gets copied when someone is unsure, and it is exactly
+ * the plausible-looking wrong figure brief §1.2 says is worse than a blank field.
+ * Explaining the concept is help. Demonstrating it with digits is not.
  */
 export const CLINICAL_FIELDS = [
-  { key: 'icrBlocks', label: 'Insulin-to-carb ratio', kind: 'blocks' },
-  { key: 'isfBlocks', label: 'Insulin sensitivity factor', kind: 'blocks' },
-  { key: 'targetGlucose', label: 'Target glucose', kind: 'number' },
-  { key: 'correctionFloor', label: 'Correction floor', kind: 'number' },
-  { key: 'maxBolus', label: 'Maximum bolus', kind: 'number' },
-  { key: 'iobWarnThreshold', label: 'IOB warning threshold', kind: 'number' },
-  { key: 'diaMinutes', label: 'Insulin duration of action', kind: 'number' },
-  { key: 'roundingStep', label: 'Dose rounding step', kind: 'number' },
+  {
+    key: 'icrBlocks',
+    label: 'Insulin-to-carb ratio',
+    kind: 'blocks',
+    plain: 'How many grams of carbohydrate one unit of insulin covers.',
+    whereFrom: 'Set with your diabetes team. It may be written on a dose adjustment plan.',
+  },
+  {
+    key: 'isfBlocks',
+    label: 'Insulin sensitivity factor',
+    kind: 'blocks',
+    plain: 'How far one unit of insulin is expected to lower your glucose. Sometimes called a correction factor.',
+    whereFrom: 'Set with your diabetes team.',
+  },
+  {
+    key: 'targetGlucose',
+    label: 'Target glucose',
+    kind: 'number',
+    plain: 'The glucose level a correction dose would aim to bring you back to.',
+    whereFrom: 'Agreed with your diabetes team — targets are individual.',
+  },
+  {
+    key: 'correctionFloor',
+    label: 'Correction floor',
+    kind: 'number',
+    plain: 'A glucose level at or below which the app must never suggest extra insulin, whatever the arithmetic says.',
+    whereFrom: 'Agreed with your diabetes team.',
+  },
+  {
+    key: 'maxBolus',
+    label: 'Maximum bolus',
+    kind: 'number',
+    plain: 'A hard ceiling. If a calculation ever comes out above this, the app refuses to show a dose at all rather than offering a smaller one.',
+    whereFrom: 'A safety limit you choose, sensibly with your diabetes team.',
+  },
+  {
+    key: 'iobWarnThreshold',
+    label: 'IOB warning threshold',
+    kind: 'number',
+    plain: 'Insulin you injected earlier is still working — that is "insulin on board". This is how much still-active insulin should trigger a warning before any new dose.',
+    whereFrom: 'A caution level you choose, sensibly with your diabetes team.',
+  },
+  {
+    key: 'diaMinutes',
+    label: 'Insulin duration of action',
+    kind: 'number',
+    plain: 'How long your insulin keeps working after an injection.',
+    whereFrom: "Your insulin's patient information leaflet, or your diabetes team.",
+  },
+  {
+    key: 'roundingStep',
+    label: 'Dose rounding step',
+    kind: 'number',
+    plain: 'The smallest amount your pen or pump can actually deliver — a half unit, or a whole one.',
+    whereFrom: 'Whatever your pen or pump does. Check the dial.',
+  },
 ];
 
 export function isUnset(value) {

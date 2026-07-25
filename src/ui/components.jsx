@@ -32,6 +32,45 @@ export function NotSet({ children = 'Not set' }) {
 }
 
 /**
+ * A collapsible "what is this?" explanation.
+ *
+ * Built on <details> rather than React state: it works before hydration, it is
+ * keyboard and screen-reader accessible for free, and the browser handles the
+ * open/closed behaviour better than a hand-rolled toggle would.
+ *
+ * Collapsed by default. Someone who knows what an ICR is should not have to scroll
+ * past a paragraph explaining it, and someone who does not should not have to guess
+ * that the explanation exists — hence a visible, tappable summary.
+ */
+export function Help({ summary = 'What is this?', children }) {
+  return (
+    <details className="help">
+      <summary className="help__summary">{summary}</summary>
+      <div className="help__body">{children}</div>
+    </details>
+  );
+}
+
+/**
+ * A whole section that starts collapsed.
+ *
+ * Used for the dose calculator settings, which belong to a feature that does not
+ * exist yet. Folding them away is the difference between an app that works out of
+ * the box and one that opens on a wall of medical jargon.
+ */
+export function CollapsedSection({ title, note, children }) {
+  return (
+    <details className="foldaway">
+      <summary className="foldaway__summary">
+        <span className="foldaway__title">{title}</span>
+        {note ? <span className="foldaway__note">{note}</span> : null}
+      </summary>
+      <div className="foldaway__body">{children}</div>
+    </details>
+  );
+}
+
+/**
  * A labelled numeric input.
  *
  * Empty string is preserved as empty, never coerced to 0 — a field the user has not

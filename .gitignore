@@ -1,0 +1,29 @@
+# Health data must never be committed. This repo is public-by-default on GitHub
+# Pages; every pattern below exists to stop a diary export from being added by a
+# stray `git add -A`. Treat this file as a safety rail, not housekeeping.
+
+# Backups and exports produced by the app
+backup-*.json
+insuline-backup*.json
+export-*.json
+*.backup.json
+exports/
+backups/
+
+# Food library and sensor CSVs (contain what you ate and your glucose)
+*.csv
+*.tsv
+
+# Clinic reports
+report-*.html
+report-*.pdf
+
+# Anything explicitly parked as private
+private/
+scratch/
+*.local.*
+
+# Tooling
+node_modules/
+.DS_Store
+*.log

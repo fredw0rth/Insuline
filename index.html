@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <!-- viewport-fit=cover + the safe-area padding in styles.css keeps content clear
+         of the notch and home indicator when installed to the home screen. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Insuline</title>
+    <meta name="description" content="Personal diabetes diary. Offline only." />
+
+    <!-- No referrer, and nothing to refer to: there are no outbound requests. -->
+    <meta name="referrer" content="no-referrer" />
+
+    <!--
+      Content Security Policy.
+
+      This is the enforcement of brief §1.5 — no network transmission of health data,
+      ever. `default-src 'self'` plus `connect-src 'none'` means the page cannot make
+      a fetch, XHR, WebSocket or beacon call to anywhere, including its own origin.
+      If a future dependency tries to phone home, or a mistake introduces an
+      analytics snippet, the browser blocks it rather than trusting us to have not
+      written it. There is no third-party origin on this allowlist at all.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="
+        default-src 'self';
+        script-src 'self';
+        style-src 'self';
+        img-src 'self' data:;
+        font-src 'self';
+        connect-src 'none';
+        form-action 'none';
+        base-uri 'none';
+        object-src 'none'
+      "
+    />
+    <!--
+      frame-ancestors is deliberately absent: browsers ignore it in a <meta> CSP and
+      log a warning, and GitHub Pages does not let us set response headers. The
+      exposure is clickjacking, which needs an attacker to embed this page and
+      convince the user to interact with it — and the app is installed to the home
+      screen, holds no credentials, and has no state-changing GET. Not worth a
+      permanent console warning to pretend otherwise.
+    -->
+
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./styles.css" />
+    <meta name="theme-color" content="#0f1720" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Insuline" />
+    <link rel="apple-touch-icon" href="./icons/icon-180.png" />
+    <link rel="icon" href="./icons/icon-192.png" />
+  </head>
+  <body>
+    <div id="root">
+      <!-- Replaced on mount. Visible if JS fails, which on a diary is worth saying
+           plainly rather than showing a blank screen. -->
+      <noscript>Insuline needs JavaScript to run.</noscript>
+    </div>
+
+    <!-- Runtime dependencies, served from this origin. Never a CDN: a CDN is a
+         third-party script (§1.5) and would break offline-complete (§2). -->
+    <script src="./vendor/react.production.min.js"></script>
+    <script src="./vendor/react-dom.production.min.js"></script>
+    <script src="./vendor/dexie.min.js"></script>
+
+    <script type="module" src="./app/main.js"></script>
+  </body>
+</html>

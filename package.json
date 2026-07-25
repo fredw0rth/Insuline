@@ -1,0 +1,19 @@
+{
+  "name": "insuline",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal offline-only diabetes diary. Single user, no network, no accounts.",
+  "scripts": {
+    "build": "node build.mjs",
+    "vendor": "node tools/vendor.mjs",
+    "test": "node --test",
+    "serve": "node tools/serve.mjs"
+  },
+  "devDependencies": {
+    "dexie": "4.4.4",
+    "esbuild": "0.28.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  }
+}
